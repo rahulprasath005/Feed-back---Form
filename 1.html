@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Advanced Feedback Form</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+
+#mode-toggle{
+    display:none;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#291128,#ca7bc9);
+    transition:0.5s;
+}
+
+
+#mode-toggle:checked ~ .page{
+    background:linear-gradient(135deg,#141e30,#243b55);
+}
+
+.page{
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:0.5s;
+}
+
+
+.card{
+    width:380px;
+    padding:30px;
+    border-radius:20px;
+    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,0.15);
+    border:1px solid rgba(255,255,255,0.3);
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+    color:white;
+    animation:fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.card h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+
+.input-box{
+    position:relative;
+    margin-bottom:20px;
+}
+
+.input-box input,
+.input-box textarea{
+    width:100%;
+    padding:10px;
+    border:none;
+    outline:none;
+    background:transparent;
+    border-bottom:2px solid white;
+    color:white;
+}
+
+.input-box label{
+    position:absolute;
+    left:0;
+    top:10px;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.input-box input:focus + label,
+.input-box input:valid + label,
+.input-box textarea:focus + label,
+.input-box textarea:valid + label{
+    top:-12px;
+    font-size:12px;
+    color:#ffd700;
+}
+
+textarea{
+    resize:none;
+    height:70px;
+}
+
+
+.rating{
+    display:flex;
+    flex-direction:row-reverse;
+    justify-content:center;
+    margin:15px 0;
+}
+
+.rating input{
+    display:none;
+}
+
+.rating label{
+    font-size:28px;
+    color:#ccc;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.rating label:hover,
+.rating label:hover ~ label,
+.rating input:checked ~ label{
+    color:#ffd700;
+    transform:scale(1.2);
+}
+
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#333;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+
+.success{
+    text-align:center;
+    margin-top:15px;
+    opacity:0;
+    transform:translateY(10px);
+    transition:0.5s;
+}
+
+#submit-btn:focus + .success{
+    opacity:1;
+    transform:translateY(0);
+}
+
+
+.toggle-btn{
+    position:absolute;
+    top:20px;
+    right:20px;
+    background:white;
+    padding:8px 12px;
+    border-radius:20px;
+    cursor:pointer;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<input type="checkbox" id="mode-toggle">
+
+<div class="page">
+
+<label for="mode-toggle" class="toggle-btn">🌙 Toggle Mode</label>
+
+<div class="card">
+<h2>Feedback</h2>
+
+<form>
+<div class="input-box">
+<input type="text" required>
+<label>Name</label>
+</div>
+
+<div class="input-box">
+<input type="email" required>
+<label>Email</label>
+</div>
+
+<div class="input-box">
+<textarea required></textarea>
+<label>Your Feedback</label>
+</div>
+
+<div class="rating">
+<input type="radio" id="star5" name="rate">
+<label for="star5">&#9733;</label>
+
+<input type="radio" id="star4" name="rate">
+<label for="star4">&#9733;</label>
+
+<input type="radio" id="star3" name="rate">
+<label for="star3">&#9733;</label>
+
+<input type="radio" id="star2" name="rate">
+<label for="star2">&#9733;</label>
+
+<input type="radio" id="star1" name="rate">
+<label for="star1">&#9733;</label>
+</div>
+
+<button id="submit-btn" type="button">Submit</button>
+<div class="success">✔ Feedback Submitted!</div>
+
+</form>
+</div>
+</div>
+
+</body>
+</html>
